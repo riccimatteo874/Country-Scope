@@ -1,0 +1,101 @@
+*{
+  margin: 0px;
+  padding: 5px;
+}
+
+body{
+  font-family: 'Arial Narrow Bold', sans-serif;
+}
+
+header{
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+h1{
+  margin-top: 50px;
+  margin-bottom: 0px;
+  text-decoration: underline yellow;
+  font-size: 50px;
+  color: rgb(85, 220, 101);
+  -webkit-text-stroke: 2px green;
+  text-shadow:  
+    0 0 5px #ffffff,
+    0 0 10px #00ff4cbc,
+    0 0 20px #00e5ff,
+    0 0 40px #00e5ff
+  ;
+
+}
+
+h3{
+  margin-top: 10px;
+  color: rgb(219, 14, 14);
+  font-size: 30px;
+  text-shadow: 
+    0 0 5px #ffffff,
+    0 0 10px #e52929,
+    0 0 0px,
+    0 0 0px 
+  ;
+}
+
+#search-form{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0px;
+  box-shadow: 0px 0px 12px 4px rgba(57, 215, 73, 0.503),
+              0px 0px 5px 0px rgba(0, 142, 14, 0.503);
+  width: 50vw;
+  margin: 0 auto;
+  border-radius: 5px;
+  margin-bottom: 40px;
+}
+
+button{
+  border-radius: 5px;
+  font-size: 30px;
+  color: rgb(16, 18, 156);
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+button:hover{
+  transform: scale(0.95);
+}
+button:active{
+  transform: scale(0.9);
+}
+input{
+  font-size: 40px;
+  width: 300px;
+  text-align: center;
+  border: none;
+  outline: none;
+  border-radius: 5px;
+  color: yellow;
+  -webkit-text-stroke: 0.5px rgb(255, 98, 0); 
+  background-color: transparent;
+}
+input::placeholder{
+  color: rgba(179, 160, 160, 0.332);
+}
+#results{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 15px;
+}
+.country-card{
+  text-align: center;
+  height: 550px;
+  box-shadow: 0px 0px 12px 4px rgba(0, 0, 0, 0.503);
+}
+.country-card__info{
+  font-size: 20px;
+}
+.country-card__name{
+  font-size: 30px;
+}

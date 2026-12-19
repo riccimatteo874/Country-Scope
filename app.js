@@ -35,7 +35,7 @@ async function fetchCountries(query) {
       return;
     }
     renderCountries(countries);
-    statusEl.textContent = `Ditemukan ${countries.length} negara. Cek tab Console untuk melihat datanya.`;
+    statusEl.textContent = ""
   }
   catch (error){
     console.error("Gagal mengambil data:", error);
