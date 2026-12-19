@@ -4,7 +4,7 @@ const statusEl = document.getElementById("status");
 const resultEl = document.getElementById("results");
 
 const API_BASE = "https://api.restcountries.com/countries/v5";
-const API_KEY = "rc_live_e52adb0e6b7a455ea40d54b4db6ccc23"
+const API_KEY = "rc_live_09c266ded86d4e7c84856461d599fc00"
 
 async function fetchCountries(query) {
   const url = `${API_BASE}?q=${encodeURIComponent(query)}`;
@@ -14,7 +14,7 @@ async function fetchCountries(query) {
 
   try{
     const response = await fetch(url, {
-      header: {
+      headers: {
         Authorization: `Bearer ${API_KEY}`
       }
     });
