@@ -34,6 +34,7 @@ async function fetchCountries(query) {
       statusEl.textContent = "Negara tidak ditemukan.";
       return;
     }
+    renderCountries(countries);
     statusEl.textContent = `Ditemukan ${countries.length} negara. Cek tab Console untuk melihat datanya.`;
   }
   catch (error){
@@ -54,3 +55,69 @@ searchForm.addEventListener("submit", (e) => {
 
   fetchCountries(query);
 });
+
+function formatCapital(country){
+  const firstCapital = country.capitals?.[0];
+  if (!firstCapital){
+    return "Tidak ada";
+  }
+  return typeof firstCapital === "string" ? firstCapital : firstCapital.name || "Tidak ada";
+}
+
+function formatPopulation(country){
+  const pop = 
+    typeof country.population === "number"
+      ? country.population
+      : country.population?.total ?? country.populatio?.value;
+  
+      return typeof pop === "number" ? pop.toLocaleString("id-ID") : "Tidak ada";
+}
+
+function createInfoLIne(label, value){
+  const p = document.createElement("p");
+  p.className = "country-card__info";
+  p.textContent = `${label}: `;
+
+  const span = document.createElement("span");
+  span.textContent = value;
+  p.appendChild(span);
+
+  return p;
+}
+
+function renderCountries(countries){
+  resultEl.innerHTML = "";
+
+  countries.forEach((country) => {
+    const name = country.names?.common || "Tanpa nama";
+    const alpha2 = country.codes?.alpha_2?.toLowerCase();
+    const region = country.region || "Tidak ada";
+
+    const card = document.createElement("article");
+    card.className = "country-card";
+
+    if (alpha2){
+      const img = document.createElement("img");
+      img.className = "country-card__flag";
+      img.src = `https://flags.restcountries.com/v5/w320/${alpha2}.png`;
+      img.alt = `Bendera ${name}`;
+      img.loading = "lazy";
+      card.appendChild(img);
+    }
+
+    const body = document.createElement("div");
+    body.className = "country-card__body";
+
+    const title = document.createElement("h2");
+    title.className = "country-card__name";
+    title.textContent = name;
+
+    body.appendChild(title);
+    body.appendChild(createInfoLIne("Ibu kota", formatCapital(country)));
+    body.appendChild(createInfoLIne("Populasi", formatPopulation(country)));
+    body.appendChild(createInfoLIne("Region", region));
+
+    card.appendChild(body);
+    resultEl.appendChild(card);
+  });
+}
