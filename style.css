@@ -1,6 +1,7 @@
 *{
   margin: 0px;
-  padding: 5px;
+  padding: 0px;
+  box-sizing: border-box;
 }
 
 body{
@@ -85,16 +86,23 @@ input::placeholder{
 }
 #results{
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 15px;
+  grid-template-columns: repeat(auto-fill, minmax(325px, 1fr));
+  row-gap: 20px;
+  column-gap: 20px;
+  padding: 20px;
 }
 .country-card{
   text-align: center;
-  height: 550px;
+  width: 100%;
+  min-height: 400px;
+  max-height: 700px;
   box-shadow: 0px 0px 12px 4px rgba(0, 0, 0, 0.503);
+  margin-bottom: 0px;
+  padding: 10px;
 }
 .country-card__info{
   font-size: 20px;
+  margin-bottom: 0px;
 }
 .country-card__name{
   font-size: 30px;
